@@ -25,7 +25,7 @@ function findFreePort() {
   });
 }
 
-function waitForServer(url, timeoutMs = 20000) {
+function waitForServer(url, timeoutMs = 60000) {
   const started = Date.now();
   return new Promise((resolve, reject) => {
     const check = () => {
@@ -35,10 +35,10 @@ function waitForServer(url, timeoutMs = 20000) {
       });
       req.on('error', () => {
         if (Date.now() - started > timeoutMs) {
-          reject(new Error('Timed out waiting for Covenant-Cyber local server.'));
+          reject(new Error('Timed out waiting for the NEXUS Sentinel local server.'));
           return;
         }
-        setTimeout(check, 200);
+        setTimeout(check, 250);
       });
     };
     check();
@@ -62,7 +62,7 @@ async function startEmbeddedNextServer(port) {
   const serverEntry = resolveStandaloneServer();
   if (!serverEntry) {
     throw new Error(
-      'Standalone Next.js server bundle not found. Run "npm run build" in root and "npm run prepare:standalone" in desktop/.'
+      'Standalone Next.js server bundle not found. Build the repository root first, then run the desktop packaging command.'
     );
   }
 
@@ -91,7 +91,7 @@ function createWindow(url) {
     height: 900,
     minWidth: 1120,
     minHeight: 720,
-    title: 'Covenant-Cyber — Intelligence Analysis Workstation',
+    title: 'NEXUS Sentinel — Intelligence Analysis Workstation',
     backgroundColor: '#04070B',
     autoHideMenuBar: true,
     webPreferences: {
@@ -114,7 +114,7 @@ app.whenReady().then(async () => {
     createWindow(url);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    dialog.showErrorBox('Covenant-Cyber Startup Error', msg);
+    dialog.showErrorBox('NEXUS Sentinel Startup Error', msg);
     app.quit();
   }
 });
