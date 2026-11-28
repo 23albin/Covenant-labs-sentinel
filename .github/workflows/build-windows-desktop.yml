@@ -1,0 +1,60 @@
+name: Build NEXUS Sentinel for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "core/**"
+      - "backend/**"
+      - "desktop/**"
+      - "migrations/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "next.config.ts"
+      - "tsconfig.json"
+      - ".github/workflows/build-windows-desktop.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install application dependencies
+        run: npm ci
+
+      - name: Build Next.js standalone application
+        run: npm run build
+
+      - name: Install desktop packaging dependencies
+        working-directory: desktop
+        run: npm install
+
+      - name: Package Windows portable app and installer
+        working-directory: desktop
+        run: npm run dist:win
+
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-Sentinel-Windows
+          path: desktop/dist/*.exe
+          if-no-files-found: error
+          retention-days: 14
