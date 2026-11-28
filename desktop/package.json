@@ -1,7 +1,7 @@
 {
-  "name": "covenant-cyber-desktop",
+  "name": "nexus-sentinel-desktop",
   "version": "1.0.0",
-  "description": "Covenant-Cyber Standalone Windows Desktop Application (Electron + Next.js Standalone)",
+  "description": "NEXUS Sentinel standalone Windows desktop application (Electron + Next.js standalone)",
   "type": "module",
   "main": "main.mjs",
   "scripts": {
@@ -10,8 +10,8 @@
     "dist:win": "npm run prepare:standalone && electron-builder --win portable nsis --x64"
   },
   "build": {
-    "appId": "com.covenantcyber.workstation",
-    "productName": "Covenant-Cyber",
+    "appId": "com.nexus.sentinel",
+    "productName": "NEXUS Sentinel",
     "directories": {
       "output": "dist"
     },
@@ -33,15 +33,18 @@
           "arch": ["x64"]
         }
       ],
-      "artifactName": "Covenant-Cyber-${version}-${arch}-${target}.${ext}"
+      "artifactName": "NEXUS-Sentinel-${version}-${arch}-${target}.${ext}"
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NEXUS Sentinel"
     }
   },
   "devDependencies": {
-    "electron": "^33.2.1",
+    "electron": "^44.2.0",
     "electron-builder": "^25.1.8"
   }
 }
