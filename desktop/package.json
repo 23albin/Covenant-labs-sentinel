@@ -26,18 +26,15 @@
       "target": [
         {
           "target": "portable",
-          "arch": [
-            "x64"
-          ]
+          "arch": ["x64"],
+          "artifactName": "NEXUS-Sentinel-${version}-${arch}-portable.${ext}"
         },
         {
           "target": "nsis",
-          "arch": [
-            "x64"
-          ]
+          "arch": ["x64"],
+          "artifactName": "NEXUS-Sentinel-${version}-${arch}-Setup.${ext}"
         }
-      ],
-      "artifactName": "NEXUS-Sentinel-${version}-${arch}-${target}.${ext}"
+      ]
     },
     "nsis": {
       "oneClick": false,
