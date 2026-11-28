@@ -15,7 +15,6 @@ on:
       - "migrations/**"
       - "public/**"
       - "package.json"
-      - "package-lock.json"
       - "next.config.ts"
       - "tsconfig.json"
       - ".github/workflows/build-windows-desktop.yml"
@@ -35,17 +34,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install application dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Build Next.js standalone application
         run: npm run build
 
       - name: Install desktop packaging dependencies
         working-directory: desktop
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Package Windows portable app and installer
         working-directory: desktop
