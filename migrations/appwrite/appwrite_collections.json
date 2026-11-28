@@ -1,0 +1,130 @@
+{
+  "databaseId": "nexus_sentinel",
+  "databaseName": "NEXUS SENTINEL Analytical Store",
+  "collections": [
+    {
+      "id": "cases",
+      "name": "Cases",
+      "attributes": [
+        { "key": "case_ref", "type": "string", "size": 32, "required": true },
+        { "key": "title", "type": "string", "size": 255, "required": true },
+        { "key": "description", "type": "string", "size": 4096, "required": true },
+        { "key": "status", "type": "string", "size": 32, "required": true },
+        { "key": "priority", "type": "string", "size": 32, "required": true },
+        { "key": "assigned_operator_id", "type": "string", "size": 64, "required": false },
+        { "key": "created_at", "type": "string", "size": 64, "required": true },
+        { "key": "updated_at", "type": "string", "size": 64, "required": true }
+      ]
+    },
+    {
+      "id": "personnel",
+      "name": "Personnel",
+      "attributes": [
+        { "key": "assigned_id", "type": "string", "size": 32, "required": true },
+        { "key": "full_name", "type": "string", "size": 180, "required": true },
+        { "key": "date_of_birth", "type": "string", "size": 32, "required": true },
+        { "key": "occupation", "type": "string", "size": 180, "required": true },
+        { "key": "organisation", "type": "string", "size": 180, "required": true },
+        { "key": "contact_details", "type": "string", "size": 255, "required": true },
+        { "key": "avatar_initials", "type": "string", "size": 8, "required": true },
+        { "key": "image_url", "type": "string", "size": 512, "required": false },
+        { "key": "notes", "type": "string", "size": 2048, "required": false },
+        { "key": "is_fictional", "type": "boolean", "required": true },
+        { "key": "created_at", "type": "string", "size": 64, "required": true }
+      ]
+    },
+    {
+      "id": "entities",
+      "name": "Entities",
+      "attributes": [
+        { "key": "name", "type": "string", "size": 255, "required": true },
+        { "key": "entity_type", "type": "string", "size": 32, "required": true },
+        { "key": "case_id", "type": "string", "size": 64, "required": false },
+        { "key": "personnel_id", "type": "string", "size": 64, "required": false },
+        { "key": "summary", "type": "string", "size": 2048, "required": false },
+        { "key": "risk_tier", "type": "string", "size": 32, "required": true },
+        { "key": "created_at", "type": "string", "size": 64, "required": true }
+      ]
+    },
+    {
+      "id": "relationships",
+      "name": "Relationships",
+      "attributes": [
+        { "key": "source_entity_id", "type": "string", "size": 64, "required": true },
+        { "key": "target_entity_id", "type": "string", "size": 64, "required": true },
+        { "key": "relation_type", "type": "string", "size": 120, "required": true },
+        { "key": "description", "type": "string", "size": 2048, "required": true },
+        { "key": "confidence", "type": "string", "size": 32, "required": true },
+        { "key": "weight", "type": "float", "required": true },
+        { "key": "case_id", "type": "string", "size": 64, "required": false },
+        { "key": "created_at", "type": "string", "size": 64, "required": true }
+      ]
+    },
+    {
+      "id": "geo_markers",
+      "name": "Geospatial Markers",
+      "attributes": [
+        { "key": "case_id", "type": "string", "size": 64, "required": false },
+        { "key": "title", "type": "string", "size": 255, "required": true },
+        { "key": "category", "type": "string", "size": 64, "required": true },
+        { "key": "latitude", "type": "float", "required": true },
+        { "key": "longitude", "type": "float", "required": true },
+        { "key": "precision_note", "type": "string", "size": 255, "required": true },
+        { "key": "description", "type": "string", "size": 2048, "required": true },
+        { "key": "created_at", "type": "string", "size": 64, "required": true }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "Digital Evidence",
+      "attributes": [
+        { "key": "case_id", "type": "string", "size": 64, "required": false },
+        { "key": "title", "type": "string", "size": 255, "required": true },
+        { "key": "description", "type": "string", "size": 2048, "required": true },
+        { "key": "file_name", "type": "string", "size": 255, "required": true },
+        { "key": "sha256_hash", "type": "string", "size": 64, "required": true },
+        { "key": "version", "type": "integer", "required": true },
+        { "key": "integrity_status", "type": "string", "size": 32, "required": true },
+        { "key": "created_at", "type": "string", "size": 64, "required": true }
+      ]
+    },
+    {
+      "id": "timeline_events",
+      "name": "Timeline Events",
+      "attributes": [
+        { "key": "case_id", "type": "string", "size": 64, "required": false },
+        { "key": "event_timestamp", "type": "string", "size": 64, "required": true },
+        { "key": "title", "type": "string", "size": 255, "required": true },
+        { "key": "description", "type": "string", "size": 2048, "required": true },
+        { "key": "entity_id", "type": "string", "size": 64, "required": false },
+        { "key": "evidence_id", "type": "string", "size": 64, "required": false },
+        { "key": "created_at", "type": "string", "size": 64, "required": true }
+      ]
+    },
+    {
+      "id": "intelligence_reports",
+      "name": "Intelligence Reports",
+      "attributes": [
+        { "key": "case_id", "type": "string", "size": 64, "required": true },
+        { "key": "report_ref", "type": "string", "size": 64, "required": true },
+        { "key": "title", "type": "string", "size": 255, "required": true },
+        { "key": "analyst_observations", "type": "string", "size": 4096, "required": true },
+        { "key": "generated_by", "type": "string", "size": 120, "required": true },
+        { "key": "created_at", "type": "string", "size": 64, "required": true }
+      ]
+    },
+    {
+      "id": "audit_logs",
+      "name": "Audit Logs",
+      "attributes": [
+        { "key": "operator_email", "type": "string", "size": 180, "required": true },
+        { "key": "operator_role", "type": "string", "size": 64, "required": true },
+        { "key": "action", "type": "string", "size": 64, "required": true },
+        { "key": "resource_type", "type": "string", "size": 64, "required": true },
+        { "key": "resource_id", "type": "string", "size": 64, "required": false },
+        { "key": "details", "type": "string", "size": 2048, "required": true },
+        { "key": "created_at", "type": "string", "size": 64, "required": true }
+      ]
+    }
+  ]
+}

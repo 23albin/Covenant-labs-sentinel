@@ -1,0 +1,6 @@
+{
+  "name": "NEXUS SENTINEL",
+  "description": "Lawful, educational intelligence analysis, case management, relationship graph, geospatial workstation, and JARVIS AI assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

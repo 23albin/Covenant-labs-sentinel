@@ -1,0 +1,47 @@
+{
+  "name": "covenant-cyber-desktop",
+  "version": "1.0.0",
+  "description": "Covenant-Cyber Standalone Windows Desktop Application (Electron + Next.js Standalone)",
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "prepare:standalone": "node prepare-standalone.mjs",
+    "start": "electron .",
+    "dist:win": "npm run prepare:standalone && electron-builder --win portable nsis --x64"
+  },
+  "build": {
+    "appId": "com.covenantcyber.workstation",
+    "productName": "Covenant-Cyber",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.mjs",
+      "standalone/**/*"
+    ],
+    "asarUnpack": [
+      "standalone/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Covenant-Cyber-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

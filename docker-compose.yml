@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nexus_sentinel
+      POSTGRES_USER: nexus_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./migrations/postgres:/docker-entrypoint-initdb.d
+
+  backend:
+    build:
+      context: .
+      dockerfile: documentation/Dockerfile.backend
+    environment:
+      DATABASE_URL: postgresql://nexus_user:${POSTGRES_PASSWORD:-change_me_in_env}@postgres:5432/nexus_sentinel
+      SENTINEL_SESSION_SECRET: ${SENTINEL_SESSION_SECRET}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  frontend:
+    build:
+      context: .
+      dockerfile: documentation/Dockerfile.frontend
+    environment:
+      APP_URL: http://localhost:3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:
