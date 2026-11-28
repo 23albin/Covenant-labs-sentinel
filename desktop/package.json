@@ -26,11 +26,15 @@
       "target": [
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "artifactName": "NEXUS-Sentinel-${version}-${arch}-${target}.${ext}"
@@ -44,7 +48,7 @@
     }
   },
   "devDependencies": {
-    "electron": "^44.2.0",
+    "electron": "^45.5.0",
     "electron-builder": "^25.1.8"
   }
 }
