@@ -7,7 +7,7 @@
   "scripts": {
     "prepare:standalone": "node prepare-standalone.mjs",
     "start": "electron .",
-    "dist:win": "npm run prepare:standalone && electron-builder --win portable nsis --x64"
+    "dist:win": "npm run prepare:standalone && electron-builder --win nsis --x64"
   },
   "build": {
     "appId": "com.nexus.sentinel",
@@ -25,16 +25,11 @@
     "win": {
       "target": [
         {
-          "target": "portable",
-          "arch": ["x64"],
-          "artifactName": "NEXUS-Sentinel-${version}-${arch}-portable.${ext}"
-        },
-        {
           "target": "nsis",
-          "arch": ["x64"],
-          "artifactName": "NEXUS-Sentinel-${version}-${arch}-Setup.${ext}"
+          "arch": ["x64"]
         }
-      ]
+      ],
+      "artifactName": "NEXUS-Sentinel-${version}-Setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
